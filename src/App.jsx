@@ -32,8 +32,8 @@ const Dashboard = () => {
         const formattedData = result[1].map(item => ({
           year: item.date,
           population: item.value,
-          // Tambahkan nama untuk keperluan label Pie Chart
-          name: `Tahun ${item.date}` 
+          // Tambahkan nama untuk label Pie Chart
+          name: `${item.date}` 
         })).reverse();
 
         setAllData(formattedData);
@@ -59,12 +59,12 @@ const Dashboard = () => {
     }
   }, [startYear, endYear, allData]);
 
-  // Format angka populasi agar mudah dibaca (contoh: 314,339,099)
+  // Format angka populasi agar mudah dibaca
   const formatPopulation = (value) => {
     return new Intl.NumberFormat('id-ID').format(value);
   };
 
-  // Palet warna untuk potongan Pie Chart
+  // Warna Pie Chart
   const COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
 
   if (loading) return <div className="flex justify-center items-center h-screen font-semibold text-lg">Memuat data dari API...</div>;
@@ -125,7 +125,7 @@ const Dashboard = () => {
           </div>
           <div className="flex-1 min-h-0">
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={filteredData} margin={{ top: 10, right: 20, left: 10, bottom: 5 }}>
+              <LineChart data={filteredData} margin={{ top: 10, right: 20, left: 40, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} />
                 <XAxis dataKey="year" tickLine={false} />
                 <YAxis 
@@ -139,7 +139,7 @@ const Dashboard = () => {
                   type="monotone" 
                   dataKey="population" 
                   name="Total Populasi" 
-                  stroke="#3b82f6" 
+                  stroke="#303030" 
                   strokeWidth={3}
                   activeDot={{ r: 8 }} 
                 />
